@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egg Clicker 🥚</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff1dc, #ffe1e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #44332e;
+}
+
+.game {
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    padding: 35px 20px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px #a66b6b25;
+}
+
+h1 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #887c79;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 20px 0 5px;
+}
+
+.best {
+    color: #93827b;
+    margin-bottom: 25px;
+}
+
+.egg {
+    font-size: 130px;
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s;
+}
+
+.egg:active {
+    transform: scale(0.85) rotate(-8deg);
+}
+
+.message {
+    min-height: 25px;
+    margin: 15px 0;
+    color: #d17a61;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 25px;
+    background: #f29b78;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e67f5b;
+}
+
+.instructions {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #998d89;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>🥚 Egg Clicker</h1>
+
+    <p class="subtitle">How many times can you click the egg?</p>
+
+    <div class="score" id="score">0</div>
+    <div class="best" id="best">Best score: 0</div>
+
+    <div class="egg" id="egg" onclick="clickEgg()">
+        🥚
+    </div>
+
+    <div class="message" id="message">
+        Start clicking!
+    </div>
+
+    <button onclick="resetGame()">Reset Score</button>
+
+    <p class="instructions">
+        Tap the egg to increase your score!
+    </p>
+
+</div>
+
+<script>
+
+let score = 0;
+
+let best = Number(localStorage.getItem("eggBest")) || 0;
+
+const scoreDisplay = document.getElementById("score");
+const bestDisplay = document.getElementById("best");
+const egg = document.getElementById("egg");
+const message = document.getElementById("message");
+
+function updateDisplay() {
+    scoreDisplay.textContent = score;
+    bestDisplay.textContent = "Best score: " + best;
+}
+
+function clickEgg() {
+
+    score++;
+
+    if (score > best) {
+        best = score;
+        localStorage.setItem("eggBest", best);
+    }
+
+    egg.style.transform = "scale(1.12) rotate(5deg)";
+
+    setTimeout(() => {
+        egg.style.transform = "";
+    }, 100);
+
+    if (score === 10) {
+        message.textContent = "10 clicks! Keep going! 🎉";
+    } else if (score === 50) {
+        message.textContent = "Amazing! 50 clicks! 🔥";
+    } else if (score === 100) {
+        message.textContent = "100 CLICKS! Incredible! 🏆";
+    } else {
+        message.textContent = "Keep clicking!";
+    }
+
+    updateDisplay();
+}
+
+function resetGame() {
+    score = 0;
+    message.textContent = "Fresh start! Click the egg!";
+    updateDisplay();
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
