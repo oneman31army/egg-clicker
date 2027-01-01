@@ -4,176 +4,538 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Egg Clicker 🥚</title>
+<title>Prayag Flowmeter Solutions Private Limited</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172c46;
+    background: linear-gradient(135deg, #dceeff, #a8c9ed, #e9f4ff);
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #31bf11, #ffe1e8);
+}
+
+header {
+    background: rgba(255,255,255,0.94);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 18px #153b6020;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    color: #174b80;
+    max-width: 260px;
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    color: #71849a;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #29445f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #087cce;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 9%;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 570px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffffa8;
+    color: #1265a3;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+    color: #153c65;
+}
+
+.hero h1 span {
+    color: #087cc6;
+}
+
+.hero p {
+    color: #536b82;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background: #087cc6;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    background: #075b96;
+}
+
+.hero-image {
+    width: 44%;
+    min-height: 320px;
+    border: 2px dashed #548bb9;
+    background: #ffffff70;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    color: #52718e;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    color: #153c65;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #657b91;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 17px;
+    padding: 18px;
+    box-shadow: 0 8px 28px #204d7420;
+    transition: transform 0.25s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+}
+
+.product-image {
+    height: 210px;
+    border: 2px dashed #83a9cb;
+    border-radius: 12px;
+    background: #eaf4ff;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #44332e;
-}
-
-.game {
-    width: 90%;
-    max-width: 450px;
     text-align: center;
-    padding: 35px 20px;
-    background: white;
-    border-radius: 25px;
-    box-shadow: 0 12px 40px #a66b6b25;
+    padding: 20px;
+    color: #55758e;
+    font-size: 15px;
 }
 
-h1 {
-    font-size: 32px;
-    margin-top: 0;
+.product-card h3 {
+    margin: 20px 0 10px;
+    color: #164b79;
 }
 
-.subtitle {
-    color: #887c79;
+.product-card p {
+    color: #718196;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
-.score {
-    font-size: 55px;
-    font-weight: bold;
-    margin: 20px 0 5px;
-}
-
-.best {
-    color: #93827b;
-    margin-bottom: 25px;
-}
-
-.egg {
-    font-size: 130px;
-    cursor: pointer;
+.label {
     display: inline-block;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.12s;
-}
-
-.egg:active {
-    transform: scale(0.85) rotate(-8deg);
-}
-
-.message {
-    min-height: 25px;
-    margin: 15px 0;
-    color: #d17a61;
+    background: #e1f1ff;
+    color: #0875bb;
+    font-size: 11px;
+    padding: 7px 11px;
+    border-radius: 15px;
+    margin-bottom: 12px;
     font-weight: bold;
 }
 
-button {
-    border: none;
-    border-radius: 12px;
-    padding: 13px 25px;
-    background: #f29b78;
+.about {
+    background: #ffffffb5;
+    border-radius: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: 35px;
+    color: #153c65;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #596f85;
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+.about-image {
+    min-height: 290px;
+    border: 2px dashed #83a9cb;
+    background: #e4f1ff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #55758e;
+    padding: 25px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 22px #204d7415;
+}
+
+.feature h3 {
+    color: #17629b;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #718196;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg, #164d7c, #087fc4);
     color: white;
-    font-size: 16px;
-    cursor: pointer;
+    border-radius: 25px;
+    padding: 55px 25px;
 }
 
-button:hover {
-    background: #e67f5b;
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
 }
 
-.instructions {
-    margin-top: 25px;
+.contact p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #e0efff;
+}
+
+.contact .btn {
+    background: white;
+    color: #12578a;
+    margin: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #536d84;
     font-size: 13px;
-    color: #998d89;
+    line-height: 1.8;
+}
+
+@media(max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero-image {
+        width: 100%;
+        min-height: 240px;
+    }
+
+    .products, .features {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="game">
-
-    <h1>🥚 Egg Clicker</h1>
-
-    <p class="subtitle">How many times can you click the egg?</p>
-
-    <div class="score" id="score">0</div>
-    <div class="best" id="best">Best score: 0</div>
-
-    <div class="egg" id="egg" onclick="clickEgg()">
-        🥚
+<header>
+    <div class="logo">
+        PRAYAG FLOWMETER SOLUTIONS
+        <span>PRIVATE LIMITED · AGRA, INDIA</span>
     </div>
 
-    <div class="message" id="message">
-        Start clicking!
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#manufacturing">Manufacturing</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="tag">FLOW MEASUREMENT SOLUTIONS</div>
+
+        <h1>
+            Precision in Every
+            <span>Drop.</span>
+        </h1>
+
+        <p>
+            Welcome to Prayag Flowmeter Solutions Private Limited.
+            Explore our flow measurement products and industrial
+            instrumentation solutions, based in Agra, India.
+        </p>
+
+        <a href="#products" class="btn">Explore Products</a>
+        <a href="#contact" class="btn">Contact Us</a>
     </div>
 
-    <button onclick="resetGame()">Reset Score</button>
+    <div class="hero-image">
+        [ INSERT COMPANY / FLOWMETER IMAGE HERE ]
+    </div>
 
-    <p class="instructions">
-        Tap the egg to increase your score!
-    </p>
+</section>
 
-</div>
 
-<script>
+<section id="products">
 
-let score = 0;
+    <div class="section-heading">
+        <h2>Our Products</h2>
+        <p>Explore our featured flow measurement products.</p>
+    </div>
 
-let best = Number(localStorage.getItem("eggBest")) || 0;
+    <div class="products">
 
-const scoreDisplay = document.getElementById("score");
-const bestDisplay = document.getElementById("best");
-const egg = document.getElementById("egg");
-const message = document.getElementById("message");
+        <div class="product-card">
+            <span class="label">BEST SELLER</span>
+            <div class="product-image">
+                [ INSERT PRODUCT IMAGE HERE ]
+            </div>
+            <h3>Product Name 01</h3>
+            <p>
+                Add a short description of your featured
+                flowmeter product here.
+            </p>
+        </div>
 
-function updateDisplay() {
-    scoreDisplay.textContent = score;
-    bestDisplay.textContent = "Best score: " + best;
-}
+        <div class="product-card">
+            <span class="label">FEATURED PRODUCT</span>
+            <div class="product-image">
+                [ INSERT PRODUCT IMAGE HERE ]
+            </div>
+            <h3>Product Name 02</h3>
+            <p>
+                Describe the features and applications
+                of this product here.
+            </p>
+        </div>
 
-function clickEgg() {
+        <div class="product-card">
+            <span class="label">POPULAR</span>
+            <div class="product-image">
+                [ INSERT PRODUCT IMAGE HERE ]
+            </div>
+            <h3>Product Name 03</h3>
+            <p>
+                Add information about another
+                flow measurement product here.
+            </p>
+        </div>
 
-    score++;
+    </div>
 
-    if (score > best) {
-        best = score;
-        localStorage.setItem("eggBest", best);
-    }
+</section>
 
-    egg.style.transform = "scale(1.12) rotate(5deg)";
 
-    setTimeout(() => {
-        egg.style.transform = "";
-    }, 100);
+<section id="about" class="about">
 
-    if (score === 10) {
-        message.textContent = "10 clicks! Keep going! 🎉";
-    } else if (score === 50) {
-        message.textContent = "Amazing! 50 clicks! 🔥";
-    } else if (score === 100) {
-        message.textContent = "100 CLICKS! Incredible! 🏆";
-    } else {
-        message.textContent = "Keep clicking!";
-    }
+    <div>
+        <h2>About Our Company</h2>
 
-    updateDisplay();
-}
+        <p>
+            Prayag Flowmeter Solutions Private Limited is
+            an industrial flow measurement company based in
+            Agra, India.
+        </p>
 
-function resetGame() {
-    score = 0;
-    message.textContent = "Fresh start! Click the egg!";
-    updateDisplay();
-}
+        <p>
+            This section can introduce your company,
+            its manufacturing capabilities, product range
+            and commitment to quality.
+        </p>
 
-updateDisplay();
+        <p>
+            Replace this text with your actual company
+            history and business information.
+        </p>
+    </div>
 
-</script>
+    <div class="about-image">
+        [ INSERT FACTORY / COMPANY IMAGE HERE ]
+    </div>
+
+</section>
+
+
+<section id="manufacturing">
+
+    <div class="section-heading">
+        <h2>Our Manufacturing</h2>
+        <p>Explore our manufacturing facilities and processes.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>Manufacturing</h3>
+            <p>
+                Add details about your production
+                facilities and processes.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Quality Control</h3>
+            <p>
+                Describe your actual testing and
+                quality assurance procedures.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Product Range</h3>
+            <p>
+                Introduce the flowmeters and
+                instrumentation you manufacture.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="contact">
+
+    <div class="contact">
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            Interested in our flow measurement products?
+            Contact Prayag Flowmeter Solutions Private Limited.
+            <br>
+            Agra, Uttar Pradesh, India.
+        </p>
+
+        <a href="mailto:YOUR-EMAIL-HERE" class="btn">
+            Email Us
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © 2027 Prayag Flowmeter Solutions Private Limited.
+    All rights reserved.
+    <br>
+    Agra, Uttar Pradesh, India.
+</footer>
 
 </body>
 </html>
