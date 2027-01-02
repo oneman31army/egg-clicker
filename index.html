@@ -1,19 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Prayag Flowmeter Solution Private Limited</title>
 
 <style>
-
-/* =================================
-   GENERAL
-================================= */
 
 * {
     margin: 0;
@@ -24,34 +18,22 @@
 }
 
 body {
-    background: linear-gradient(
-        135deg,
-        #eaf5ff,
-        #b9d8f5,
-        #e5f1ff
-    );
-
+    background: linear-gradient(135deg,#eaf5ff,#b9d8f5,#e5f1ff);
     color: #173653;
 }
 
-/* =================================
-   HEADER
-================================= */
+/* HEADER */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 20px 7%;
-
-    background: rgba(255,255,255,0.96);
-
+    background: white;
     position: sticky;
     top: 0;
     z-index: 100;
-
-    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
 }
 
 .logo {
@@ -63,32 +45,23 @@ header {
 nav a {
     text-decoration: none;
     color: #173653;
-
     margin-left: 22px;
-
     font-weight: bold;
     font-size: 14px;
-
-    transition: 0.3s;
 }
 
 nav a:hover {
     color: #087bd0;
 }
 
-/* =================================
-   HERO SECTION
-================================= */
+/* HERO */
 
 .hero {
     min-height: 520px;
-
     padding: 90px 8%;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 40px;
 }
 
@@ -98,665 +71,345 @@ nav a:hover {
 
 .hero h1 {
     font-size: 48px;
-    line-height: 1.2;
-
     color: #103e68;
-
     margin-bottom: 20px;
 }
 
 .hero p {
     color: #526d86;
-
     font-size: 17px;
-
     line-height: 1.7;
 }
 
 .hero-image {
     width: 420px;
     height: 300px;
-
     border: 2px dashed #438ac4;
-
     border-radius: 18px;
-
-    background: rgba(255,255,255,0.6);
-
+    background: rgba(255,255,255,.6);
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
-
     color: #3876a8;
-
-    font-weight: bold;
-
-    padding: 20px;
 }
 
 .btn {
     display: inline-block;
-
     margin-top: 25px;
-
     padding: 14px 27px;
-
     background: #0868ae;
-
     color: white;
-
     text-decoration: none;
-
     border-radius: 8px;
-
     font-weight: bold;
-
-    transition: 0.3s;
 }
 
-.btn:hover {
-    background: #064d82;
-}
-
-/* ==========================================
-   FULL SCREEN FLOWMETER SCROLL ANIMATION
-========================================== */
+/* ===================================
+   FULL SCREEN SCROLL ANIMATION
+=================================== */
 
 .flowmeter-scroll {
-
     height: 200vh;
-
     position: relative;
-
-    background: linear-gradient(
-        135deg,
-        #dceeff,
-        #a9cbed,
-        #eaf5ff
-    );
-
+    background: #c5def6;
 }
-
-/* STICKY FULL SCREEN AREA */
 
 .flowmeter-sticky {
-
     position: sticky;
-
     top: 62px;
-
     height: calc(100vh - 62px);
-
     width: 100%;
-
     overflow: hidden;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
 }
-
-/* FULL SCREEN IMAGE AREA */
 
 .flowmeter-stage {
-
     position: absolute;
-
     inset: 0;
-
     width: 100%;
-
     height: 100%;
-
     perspective: 1600px;
-
-    overflow: hidden;
-
 }
 
-/* MAIN IMAGE PANEL */
+/* SINGLE IMAGE */
 
 .flowmeter-frame {
-
     position: absolute;
-
     inset: 0;
-
     width: 100%;
-
     height: 100%;
-
     overflow: hidden;
 
-    background: #c8e1f7;
-
-    border-radius: 0;
-
-    border: none;
-
-    box-shadow:
-        0 25px 70px rgba(12,54,91,0.20);
-
     transform:
-        rotateX(-30deg)
-        rotateY(-3deg)
+        perspective(1600px)
+        rotateX(-32deg)
+        rotateY(-5deg)
         scale(1.25)
-        translateZ(-130px);
+        translateZ(-120px);
 
     transform-style: preserve-3d;
-
     will-change: transform;
-
 }
 
-/* IMAGE LAYERS */
-
-.flowmeter-frame svg {
-
-    position: absolute;
-
-    inset: 0;
-
+.flowmeter-frame img {
     width: 100%;
-
     height: 100%;
-
     display: block;
-
-    pointer-events: none;
-
-}
-
-/* HEAVILY BLURRED IMAGE */
-
-.flowmeter-blurred {
+    object-fit: cover;
 
     filter: blur(18px);
 
-    z-index: 1;
-
+    will-change: filter;
 }
 
-/* SLIGHTLY BLURRED IMAGE */
-
-.flowmeter-soft {
-
-    filter: blur(8px);
-
-    clip-path: inset(38% 0 0 0);
-
-    z-index: 2;
-
-}
-
-/* COMPLETELY CLEAR IMAGE */
-
-.flowmeter-clear {
-
-    filter: none;
-
-    clip-path: inset(100% 0 0 0);
-
-    z-index: 3;
-
-}
-
-/* HEADING OVER IMAGE */
+/* HEADING */
 
 .flowmeter-heading {
-
     position: absolute;
-
-    top: 30px;
-
+    top: 28px;
     left: 15px;
-
     right: 15px;
-
     z-index: 10;
-
     text-align: center;
-
     pointer-events: none;
-
-    text-shadow: 0 1px 8px white;
-
+    text-shadow: 0 2px 10px white;
 }
 
 .flowmeter-heading h2 {
-
     font-size: 35px;
-
     color: #123e68;
-
     margin-bottom: 10px;
-
 }
 
 .flowmeter-heading p {
-
     color: #526b86;
-
     font-size: 16px;
-
 }
 
-/* BOTTOM CAPTION */
+/* CAPTION */
 
 .flowmeter-caption {
-
     position: absolute;
-
-    z-index: 10;
-
     bottom: 25px;
-
     left: 10px;
-
     right: 10px;
-
+    z-index: 10;
     text-align: center;
-
     color: #174b78;
-
     font-size: 17px;
-
     font-weight: bold;
-
     letter-spacing: 1px;
-
-    pointer-events: none;
-
 }
 
-/* =================================
-   PRODUCTS
-================================= */
+/* PRODUCTS */
 
 .products {
-
     padding: 80px 7%;
-
     text-align: center;
-
 }
 
 .section-title {
-
     font-size: 34px;
-
     color: #123e68;
-
     margin-bottom: 12px;
-
 }
 
 .section-subtitle {
-
     color: #647c92;
-
     margin-bottom: 40px;
-
 }
 
 .product-container {
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
-
 }
 
 .product-card {
-
     background: white;
-
     padding: 20px;
-
     border-radius: 15px;
-
-    box-shadow:
-        0 8px 25px rgba(30,70,110,0.12);
-
-    transition: 0.3s;
-
+    box-shadow: 0 8px 25px rgba(30,70,110,.12);
+    transition: .3s;
     text-align: left;
-
 }
 
 .product-card:hover {
-
     transform: translateY(-8px);
-
 }
 
 .product-image {
-
     height: 190px;
-
     border: 2px dashed #9bbbd8;
-
     border-radius: 10px;
-
     background: #edf6ff;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     text-align: center;
-
     color: #6284a3;
-
-    padding: 15px;
-
     margin-bottom: 18px;
-
 }
 
 .tag {
-
     display: inline-block;
-
     background: #dceeff;
-
     color: #07518d;
-
     padding: 6px 11px;
-
     border-radius: 5px;
-
     font-size: 11px;
-
     font-weight: bold;
-
     margin-bottom: 12px;
-
 }
 
 .product-card h3 {
-
     color: #174b78;
-
     margin-bottom: 10px;
-
 }
 
 .product-card p {
-
     color: #71869b;
-
     font-size: 14px;
-
     line-height: 1.6;
-
 }
 
-/* =================================
-   ABOUT
-================================= */
+/* ABOUT */
 
 .about {
-
     padding: 80px 9%;
-
-    background: rgba(255,255,255,0.55);
-
+    background: rgba(255,255,255,.55);
     text-align: center;
-
 }
 
 .about p {
-
     max-width: 800px;
-
     margin: 20px auto 0;
-
     color: #5d748b;
-
     line-height: 1.9;
-
 }
 
-/* =================================
-   MANUFACTURING
-================================= */
+/* MANUFACTURING */
 
 .manufacturing {
-
     padding: 80px 7%;
-
     text-align: center;
-
 }
 
 .manufacturing-container {
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
-
     margin-top: 35px;
-
 }
 
 .manufacturing-card {
-
     padding: 30px 20px;
-
     border-radius: 14px;
-
     background: white;
-
-    box-shadow:
-        0 8px 20px rgba(30,70,110,0.1);
-
+    box-shadow: 0 8px 20px rgba(30,70,110,.1);
 }
 
 .manufacturing-card h3 {
-
     color: #145486;
-
     margin-bottom: 12px;
-
 }
 
 .manufacturing-card p {
-
     color: #71869b;
-
     line-height: 1.6;
-
     font-size: 14px;
-
 }
 
-/* =================================
-   CONTACT
-================================= */
+/* CONTACT */
 
 .contact {
-
     padding: 75px 20px;
-
     text-align: center;
-
-    background: linear-gradient(
-        135deg,
-        #15558b,
-        #0b3156
-    );
-
+    background: linear-gradient(135deg,#15558b,#0b3156);
     color: white;
-
 }
 
 .contact h2 {
-
     font-size: 34px;
-
     margin-bottom: 15px;
-
 }
 
 .contact p {
-
     line-height: 1.8;
-
     color: #d7eaff;
-
 }
 
-/* =================================
-   FOOTER
-================================= */
+/* FOOTER */
 
 footer {
-
     background: #092541;
-
     color: #c5d9eb;
-
     padding: 22px;
-
     text-align: center;
-
     font-size: 13px;
-
 }
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+/* MOBILE */
 
-@media (max-width: 850px) {
+@media(max-width:850px) {
 
     header {
-
         flex-direction: column;
-
         gap: 15px;
-
     }
 
     nav a {
-
         margin: 5px 8px;
-
         display: inline-block;
-
     }
 
     .hero {
-
         flex-direction: column;
-
         text-align: center;
-
     }
 
     .hero h1 {
-
         font-size: 36px;
-
     }
 
     .hero-image {
-
         width: 100%;
-
         max-width: 420px;
-
     }
 
     .product-container,
     .manufacturing-container {
-
         grid-template-columns: 1fr;
-
     }
 
     .flowmeter-sticky {
-
         top: 105px;
-
         height: calc(100vh - 105px);
-
     }
 
     .flowmeter-heading h2 {
-
-        font-size: 27px;
-
-    }
-
-    .flowmeter-heading p {
-
-        font-size: 13px;
-
+        font-size: 26px;
     }
 
     .flowmeter-caption {
-
         font-size: 12px;
-
     }
-
 }
 
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-
+@media(prefers-reduced-motion: reduce) {
     .flowmeter-frame {
-
         transform: none !important;
-
     }
 
-    .flowmeter-blurred {
-
+    .flowmeter-frame img {
         filter: none !important;
-
     }
-
-    .flowmeter-soft {
-
-        filter: none !important;
-
-        clip-path: none !important;
-
-    }
-
-    .flowmeter-clear {
-
-        clip-path: none !important;
-
-    }
-
 }
 
 </style>
-
 </head>
 
 <body>
-
-
-<!-- =================================
-     HEADER
-================================= -->
 
 <header>
 
@@ -765,42 +418,26 @@ footer {
     </div>
 
     <nav>
-
         <a href="#home">Home</a>
-
         <a href="#products">Products</a>
-
         <a href="#about">About Us</a>
-
         <a href="#manufacturing">Manufacturing</a>
-
         <a href="#contact">Contact</a>
-
     </nav>
 
 </header>
 
 
-<!-- =================================
-     HERO
-================================= -->
-
 <section class="hero" id="home">
 
     <div class="hero-text">
 
-        <h1>
-            Precision in Every Drop.
-        </h1>
+        <h1>Precision in Every Drop.</h1>
 
         <p>
-
             Welcome to Prayag Flowmeter Solution
-            Private Limited.
-
-            Explore our flow measurement products
-            and engineering solutions.
-
+            Private Limited. Explore our flow measurement
+            products and engineering solutions.
         </p>
 
         <a href="#products" class="btn">
@@ -810,299 +447,42 @@ footer {
     </div>
 
     <div class="hero-image">
-
         [ INSERT COMPANY IMAGE HERE ]
-
     </div>
 
 </section>
 
 
-<!-- =================================
-     FULL SCREEN FLOWMETER ANIMATION
-================================= -->
+<!-- FULL SCREEN IMAGE ANIMATION -->
 
-<section
-    class="flowmeter-scroll"
-    id="flowmeter-showcase"
->
+<section class="flowmeter-scroll" id="flowmeter-showcase">
 
     <div class="flowmeter-sticky">
 
-
-        <!-- HEADING -->
-
         <div class="flowmeter-heading">
 
-            <h2>
-                Engineering Excellence
-            </h2>
+            <h2>Engineering Excellence</h2>
 
-            <p>
-                Discover precision in every measurement.
-            </p>
+            <p>Discover precision in every measurement.</p>
 
         </div>
-
-
-        <!-- FULL SCREEN IMAGE -->
 
         <div class="flowmeter-stage">
 
             <div class="flowmeter-frame">
 
-
-                <!-- BLURRED DEMO IMAGE -->
-
-                <svg
-                    class="flowmeter-blurred"
-                    viewBox="0 0 1440 900"
-                    preserveAspectRatio="xMidYMid slice"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
+                <img
+                    src="city.jpg"
+                    alt="Sunset city skyline"
+                    id="animatedImage"
                 >
-
-                    <defs>
-
-                        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-
-                            <stop offset="0%" stop-color="#b7d8f5"/>
-
-                            <stop offset="100%" stop-color="#eaf5ff"/>
-
-                        </linearGradient>
-
-                        <linearGradient id="metal1" x1="0" y1="0" x2="1" y2="1">
-
-                            <stop offset="0%" stop-color="#f9fcff"/>
-
-                            <stop offset="50%" stop-color="#a8c4d8"/>
-
-                            <stop offset="100%" stop-color="#e8f3fc"/>
-
-                        </linearGradient>
-
-                    </defs>
-
-                    <rect width="1440" height="900" fill="url(#bg1)"/>
-
-                    <ellipse cx="720" cy="770" rx="340" ry="48" fill="#648bad" opacity=".25"/>
-
-                    <!-- PIPE FLANGES -->
-
-                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
-
-                    <rect x="215" y="345" width="75" height="230" rx="12" fill="#07518d"/>
-
-                    <rect x="1150" y="345" width="75" height="230" rx="12" fill="#07518d"/>
-
-                    <rect x="225" y="360" width="50" height="200" rx="8" fill="url(#metal1)"/>
-
-                    <rect x="1165" y="360" width="50" height="200" rx="8" fill="url(#metal1)"/>
-
-                    <!-- MAIN METER BODY -->
-
-                    <rect x="330" y="330" width="780" height="260" rx="45" fill="#0879bd"/>
-
-                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
-
-                    <path d="M380 375 H1060 V420 H380Z" fill="#6cc4ed" opacity=".5"/>
-
-                    <!-- NECK -->
-
-                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
-
-                    <rect x="650" y="270" width="140" height="90" rx="10" fill="#1689c6"/>
-
-                    <!-- DISPLAY HOUSING -->
-
-                    <path d="M600 250 V190 Q600 115 720 115 Q840 115 840 190 V255Z" fill="#0872b2"/>
-
-                    <circle cx="720" cy="185" r="120" fill="#e9f2f8" stroke="#9db7ca" stroke-width="14"/>
-
-                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
-
-                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
-
-                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
-
-                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
-
-                    <circle cx="685" cy="232" r="8" fill="#273b4a"/>
-
-                    <circle cx="720" cy="232" r="8" fill="#273b4a"/>
-
-                    <circle cx="755" cy="232" r="8" fill="#273b4a"/>
-
-                    <!-- LABEL -->
-
-                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
-
-                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
-
-                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
-
-                    <!-- DETAILS -->
-
-                    <path d="M380 600 L380 650 L1060 650 L1060 600" fill="none" stroke="#07518d" stroke-width="12"/>
-
-                    <circle cx="420" cy="475" r="12" fill="#d8f1ff"/>
-
-                    <circle cx="1020" cy="475" r="12" fill="#d8f1ff"/>
-
-                </svg>
-
-
-                <!-- SLIGHTLY BLURRED DEMO IMAGE -->
-
-                <svg
-                    class="flowmeter-soft"
-                    viewBox="0 0 1440 900"
-                    preserveAspectRatio="xMidYMid slice"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
-
-                    <use href="#unused-demo"/>
-
-                    <rect width="1440" height="900" fill="#c9e2f7"/>
-
-                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
-
-                    <rect x="330" y="330" width="780" height="260" rx="45" fill="#0879bd"/>
-
-                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
-
-                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
-
-                    <circle cx="720" cy="185" r="120" fill="#e9f2f8" stroke="#9db7ca" stroke-width="14"/>
-
-                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
-
-                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
-
-                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
-
-                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
-
-                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
-
-                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
-
-                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
-
-                </svg>
-
-
-                <!-- CLEAR DEMO IMAGE -->
-
-                <svg
-                    class="flowmeter-clear"
-                    viewBox="0 0 1440 900"
-                    preserveAspectRatio="xMidYMid slice"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-label="Demo blue electromagnetic flowmeter"
-                >
-
-                    <defs>
-
-                        <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
-
-                            <stop offset="0%" stop-color="#b7d8f5"/>
-
-                            <stop offset="100%" stop-color="#eaf5ff"/>
-
-                        </linearGradient>
-
-                        <linearGradient id="body3" x1="0" y1="0" x2="0" y2="1">
-
-                            <stop offset="0%" stop-color="#39a8df"/>
-
-                            <stop offset="100%" stop-color="#075b9b"/>
-
-                        </linearGradient>
-
-                    </defs>
-
-                    <rect width="1440" height="900" fill="url(#bg3)"/>
-
-                    <ellipse cx="720" cy="770" rx="340" ry="48" fill="#648bad" opacity=".25"/>
-
-                    <!-- FLANGES -->
-
-                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
-
-                    <rect x="215" y="345" width="75" height="230" rx="12" fill="#07518d"/>
-
-                    <rect x="1150" y="345" width="75" height="230" rx="12" fill="#07518d"/>
-
-                    <rect x="225" y="360" width="50" height="200" rx="8" fill="#dcebf6"/>
-
-                    <rect x="1165" y="360" width="50" height="200" rx="8" fill="#dcebf6"/>
-
-                    <!-- FLOWMETER BODY -->
-
-                    <rect x="330" y="330" width="780" height="260" rx="45" fill="url(#body3)"/>
-
-                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
-
-                    <path d="M380 375 H1060 V420 H380Z" fill="#6cc4ed" opacity=".5"/>
-
-                    <!-- TOP CONNECTOR -->
-
-                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
-
-                    <rect x="650" y="270" width="140" height="90" rx="10" fill="#1689c6"/>
-
-                    <!-- DISPLAY -->
-
-                    <path d="M600 250 V190 Q600 115 720 115 Q840 115 840 190 V255Z" fill="#0872b2"/>
-
-                    <circle cx="720" cy="185" r="120" fill="#f4f8fc" stroke="#9db7ca" stroke-width="14"/>
-
-                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
-
-                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
-
-                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
-
-                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
-
-                    <circle cx="685" cy="232" r="8" fill="#273b4a"/>
-
-                    <circle cx="720" cy="232" r="8" fill="#273b4a"/>
-
-                    <circle cx="755" cy="232" r="8" fill="#273b4a"/>
-
-                    <!-- LABEL -->
-
-                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
-
-                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
-
-                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
-
-                    <!-- LOWER DETAILS -->
-
-                    <path d="M380 600 L380 650 L1060 650 L1060 600" fill="none" stroke="#07518d" stroke-width="12"/>
-
-                    <circle cx="420" cy="475" r="12" fill="#d8f1ff"/>
-
-                    <circle cx="1020" cy="475" r="12" fill="#d8f1ff"/>
-
-                </svg>
 
             </div>
 
         </div>
 
-
-        <!-- CAPTION -->
-
         <div class="flowmeter-caption">
-
             PRECISION. PERFORMANCE. RELIABILITY.
-
         </div>
 
     </div>
@@ -1110,15 +490,9 @@ footer {
 </section>
 
 
-<!-- =================================
-     PRODUCTS
-================================= -->
-
 <section class="products" id="products">
 
-    <h2 class="section-title">
-        Our Products
-    </h2>
+    <h2 class="section-title">Our Products</h2>
 
     <p class="section-subtitle">
         Explore our range of flow measurement products.
@@ -1136,9 +510,7 @@ footer {
 
             <h3>Flowmeter Model 01</h3>
 
-            <p>
-                Add your actual product description here.
-            </p>
+            <p>Add your product description here.</p>
 
         </div>
 
@@ -1152,9 +524,7 @@ footer {
 
             <h3>Flowmeter Model 02</h3>
 
-            <p>
-                Add your actual product description here.
-            </p>
+            <p>Add your product description here.</p>
 
         </div>
 
@@ -1168,9 +538,7 @@ footer {
 
             <h3>Flowmeter Model 03</h3>
 
-            <p>
-                Add your actual product description here.
-            </p>
+            <p>Add your product description here.</p>
 
         </div>
 
@@ -1179,76 +547,43 @@ footer {
 </section>
 
 
-<!-- =================================
-     ABOUT
-================================= -->
-
 <section class="about" id="about">
 
-    <h2 class="section-title">
-        About Our Company
-    </h2>
+    <h2 class="section-title">About Our Company</h2>
 
     <p>
-
         Prayag Flowmeter Solution Private Limited
-        is based in Agra, India.
-
-        Use this section to introduce your company,
-        its history, products, experience and approach
-        to flow measurement technology.
-
+        is based in Agra, India. Use this section to
+        introduce your company, its history, products,
+        experience and engineering solutions.
     </p>
 
 </section>
 
 
-<!-- =================================
-     MANUFACTURING
-================================= -->
-
 <section class="manufacturing" id="manufacturing">
 
-    <h2 class="section-title">
-        Our Manufacturing
-    </h2>
+    <h2 class="section-title">Our Manufacturing</h2>
 
     <p class="section-subtitle">
-
-        Add information about your manufacturing capabilities.
-
+        Our manufacturing capabilities.
     </p>
 
     <div class="manufacturing-container">
 
         <div class="manufacturing-card">
-
             <h3>Quality Control</h3>
-
-            <p>
-                Describe your actual quality checking processes here.
-            </p>
-
+            <p>Describe your quality checking processes here.</p>
         </div>
 
         <div class="manufacturing-card">
-
             <h3>Modern Equipment</h3>
-
-            <p>
-                Describe the machinery and equipment used by your company.
-            </p>
-
+            <p>Describe your machinery and equipment here.</p>
         </div>
 
         <div class="manufacturing-card">
-
             <h3>Customer Support</h3>
-
-            <p>
-                Explain how customers can contact your team for assistance.
-            </p>
-
+            <p>Explain your customer support here.</p>
         </div>
 
     </div>
@@ -1256,44 +591,24 @@ footer {
 </section>
 
 
-<!-- =================================
-     CONTACT
-================================= -->
-
 <section class="contact" id="contact">
 
     <h2>Get In Touch</h2>
 
-    <p>
-        Interested in our products or have an enquiry?
-    </p>
+    <p>Interested in our products or have an enquiry?</p>
 
     <p>
-        <strong>Company:</strong>
-        Prayag Flowmeter Solution Private Limited
+        Company: Prayag Flowmeter Solution Private Limited
     </p>
 
-    <p>
-        <strong>Location:</strong>
-        Agra, Uttar Pradesh, India
-    </p>
+    <p>Location: Agra, Uttar Pradesh, India</p>
 
-    <p>
-        <strong>Email:</strong>
-        YOUR-EMAIL-HERE
-    </p>
+    <p>Email: YOUR-EMAIL-HERE</p>
 
-    <p>
-        <strong>Phone:</strong>
-        YOUR-PHONE-NUMBER-HERE
-    </p>
+    <p>Phone: YOUR-PHONE-NUMBER-HERE</p>
 
 </section>
 
-
-<!-- =================================
-     FOOTER
-================================= -->
 
 <footer>
 
@@ -1303,13 +618,11 @@ footer {
 </footer>
 
 
-<!-- =================================
-     SCROLL ANIMATION JAVASCRIPT
-================================= -->
-
 <script>
 
-/* GET ELEMENTS */
+/* ===================================
+   CONTINUOUS SCROLL ANIMATION
+=================================== */
 
 const showcase = document.querySelector(
     ".flowmeter-scroll"
@@ -1323,32 +636,24 @@ const frame = document.querySelector(
     ".flowmeter-frame"
 );
 
-const blurredImage = document.querySelector(
-    ".flowmeter-blurred"
-);
-
-const softImage = document.querySelector(
-    ".flowmeter-soft"
-);
-
-const clearImage = document.querySelector(
-    ".flowmeter-clear"
+const image = document.querySelector(
+    "#animatedImage"
 );
 
 
-/* LIMIT VALUES */
+function clamp(value,min,max) {
 
-function clamp(value, min, max) {
-
-    return Math.max(
-        min,
-        Math.min(max, value)
-    );
+    return Math.max(min,Math.min(max,value));
 
 }
 
 
-/* ANIMATION FUNCTION */
+function smoothStep(value) {
+
+    return value * value * (3 - 2 * value);
+
+}
+
 
 function animateFlowmeter() {
 
@@ -1364,33 +669,24 @@ function animateFlowmeter() {
     let progress =
         (stickyTop - rect.top) / distance;
 
-    progress = clamp(progress, 0, 1);
+    progress = clamp(progress,0,1);
+
+    const smooth = smoothStep(progress);
 
 
-    /* SMOOTH MOVEMENT */
+    /* 3D MOVEMENT */
 
-    const smooth =
-        progress * progress * (3 - 2 * progress);
+    const rotateX = -32 + (32 * smooth);
 
+    const rotateY = -5 + (5 * smooth);
 
-    /* =================================
-       3D MOVEMENT
-    ================================= */
+    const scale = 1.25 - (0.25 * smooth);
 
-    const rotateX =
-        -30 + (30 * smooth);
-
-    const rotateY =
-        -3 + (3 * smooth);
-
-    const scale =
-        1.25 - (0.25 * smooth);
-
-    const translateZ =
-        -130 + (130 * smooth);
+    const translateZ = -120 + (120 * smooth);
 
 
     frame.style.transform = `
+        perspective(1600px)
         rotateX(${rotateX}deg)
         rotateY(${rotateY}deg)
         scale(${scale})
@@ -1398,94 +694,57 @@ function animateFlowmeter() {
     `;
 
 
-    /* =================================
-       BLUR EFFECT
-    ================================= */
+    /* ONE CONTINUOUS BLUR */
 
-    const mainBlur =
-        18 * (1 - smooth);
+    const blur = 18 * (1 - smooth);
 
-    blurredImage.style.filter =
-        `blur(${mainBlur}px)`;
-
-
-    /* =================================
-       SOFT IMAGE
-    ================================= */
-
-    const softBlur =
-        8 * (1 - smooth);
-
-    softImage.style.filter =
-        `blur(${softBlur}px)`;
-
-
-    const softReveal =
-        38 * (1 - smooth);
-
-    softImage.style.clipPath =
-        `inset(${softReveal}% 0 0 0)`;
-
-
-    /* =================================
-       CLEAR IMAGE
-    ================================= */
-
-    const clearReveal =
-        100 * (1 - smooth);
-
-    clearImage.style.clipPath =
-        `inset(${clearReveal}% 0 0 0)`;
+    image.style.filter = `blur(${blur}px)`;
 
 }
 
 
-/* =================================
-   SMOOTH SCROLL UPDATES
-================================= */
+/* SCROLL LISTENER */
 
 let ticking = false;
 
-window.addEventListener(
-    "scroll",
+window.addEventListener("scroll",function() {
 
-    function() {
+    if (!ticking) {
 
-        if (!ticking) {
+        requestAnimationFrame(function() {
 
-            requestAnimationFrame(function() {
+            animateFlowmeter();
 
-                animateFlowmeter();
+            ticking = false;
 
-                ticking = false;
+        });
 
-            });
+        ticking = true;
 
-            ticking = true;
+    }
 
-        }
-
-    },
-
-    { passive: true }
-
-);
+},{passive:true});
 
 
-/* UPDATE ON RESIZE */
-
-window.addEventListener(
-    "resize",
-    animateFlowmeter
-);
+window.addEventListener("resize",animateFlowmeter);
 
 
-/* INITIAL STATE */
+/* START */
 
 animateFlowmeter();
+
+
+/* CHECK IMAGE */
+
+image.addEventListener("error",function() {
+
+    console.error(
+        "Image not found. Check that city.jpg is in the same folder as index.html."
+    );
+
+});
 
 </script>
 
 </body>
-
 </html>
