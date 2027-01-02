@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Prayag Flowmeter Solution Private Limited</title>
 
 <style>
+
+/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -16,20 +20,26 @@
 }
 
 body {
-    background: linear-gradient(135deg, #eaf5ff, #b9d8f5, #e5f1ff);
+    background: linear-gradient(
+        135deg,
+        #eaf5ff,
+        #b9d8f5,
+        #e5f1ff
+    );
     color: #173653;
 }
 
 /* HEADER */
+
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 7%;
-    background: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.9);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
     box-shadow: 0 3px 15px rgba(0,0,0,0.08);
 }
 
@@ -52,6 +62,7 @@ nav a:hover {
 }
 
 /* HERO */
+
 .hero {
     min-height: 520px;
     padding: 90px 8%;
@@ -108,74 +119,92 @@ nav a:hover {
     background: #064d82;
 }
 
-/* ROTATING FLOWMETER */
-.rotating-showcase {
-    text-align: center;
-    padding: 75px 20px;
-    background: linear-gradient(135deg, #dceeff, #b7d5f2);
-    overflow: hidden;
+/* FOLDING FLOWMETER ANIMATION */
+
+.flowmeter-scroll {
+    height: 200vh;
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #dceeff,
+        #a9cbed,
+        #eaf5ff
+    );
 }
 
-.rotating-showcase h2 {
-    font-size: 32px;
+.flowmeter-content {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 25px;
+}
+
+.flowmeter-content h2 {
     color: #123e68;
+    font-size: 36px;
     margin-bottom: 12px;
 }
 
-.rotating-showcase p {
+.flowmeter-content p {
     color: #526b86;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+    font-size: 16px;
 }
 
-.meter-stage {
+/* IMAGE FRAME */
+
+.flowmeter-frame {
+    width: min(82vw, 850px);
+    height: min(55vh, 480px);
+
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 350px;
-    perspective: 1000px;
-}
 
-.meter-object {
-    width: 300px;
-    height: 240px;
-    animation: meterReveal 3s ease-in-out forwards;
+    box-shadow:
+        0 25px 70px rgba(12,54,91,0.22);
+
+    transform:
+        perspective(1400px)
+        rotateY(-65deg)
+        rotateX(12deg)
+        scale(0.72);
+
+    filter: blur(20px);
+    opacity: 0.35;
+
     transform-style: preserve-3d;
+    will-change: transform, filter, opacity;
 }
 
-.meter-placeholder {
+/* FLOWMETER PHOTO */
+
+.flowmeter-image {
     width: 100%;
     height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 15px;
-    border: 2px dashed #3478b9;
-    border-radius: 15px;
-    background: white;
-    color: #245b91;
-    font-weight: bold;
-    box-shadow: 0 15px 35px #12345a30;
+    object-fit: contain;
+    display: block;
 }
 
-@keyframes meterReveal {
-    0% {
-        transform: rotateY(180deg) scale(0.7);
-        opacity: 0;
-    }
-
-    70% {
-        transform: rotateY(380deg) scale(1.05);
-        opacity: 0.1;
-    }
-
-    100% {
-        transform: rotateY(360deg) scale(1);
-        opacity: 0.5;
-    }
+.flowmeter-content h3 {
+    margin-top: 25px;
+    color: #174b78;
+    letter-spacing: 1px;
+    font-size: 19px;
 }
 
 /* PRODUCTS */
+
 .products {
     padding: 80px 7%;
     text-align: center;
@@ -248,6 +277,7 @@ nav a:hover {
 }
 
 /* ABOUT */
+
 .about {
     padding: 80px 9%;
     background: rgba(255,255,255,0.55);
@@ -262,6 +292,7 @@ nav a:hover {
 }
 
 /* MANUFACTURING */
+
 .manufacturing {
     padding: 80px 7%;
     text-align: center;
@@ -293,10 +324,15 @@ nav a:hover {
 }
 
 /* CONTACT */
+
 .contact {
     padding: 75px 20px;
     text-align: center;
-    background: linear-gradient(135deg, #15558b, #0b3156);
+    background: linear-gradient(
+        135deg,
+        #15558b,
+        #0b3156
+    );
     color: white;
 }
 
@@ -310,11 +346,8 @@ nav a:hover {
     color: #d7eaff;
 }
 
-.contact a {
-    color: white;
-}
-
 /* FOOTER */
+
 footer {
     background: #092541;
     color: #c5d9eb;
@@ -323,8 +356,10 @@ footer {
     font-size: 13px;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
+
 @media (max-width: 850px) {
+
     header {
         flex-direction: column;
         gap: 15px;
@@ -353,24 +388,38 @@ footer {
     .manufacturing-container {
         grid-template-columns: 1fr;
     }
+
+    .flowmeter-content h2 {
+        font-size: 28px;
+    }
+
+    .flowmeter-frame {
+        width: 90vw;
+        height: 45vh;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .meter-object {
-        animation: none;
+    .flowmeter-frame {
+        filter: none;
+        transform: none;
+        opacity: 1;
     }
 
     * {
         scroll-behavior: auto;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- HEADER -->
+
 <header>
+
     <div class="logo">
         PRAYAG FLOWMETER SOLUTION
     </div>
@@ -382,12 +431,16 @@ footer {
         <a href="#manufacturing">Manufacturing</a>
         <a href="#contact">Contact</a>
     </nav>
+
 </header>
 
+
 <!-- HERO -->
+
 <section class="hero" id="home">
 
     <div class="hero-text">
+
         <h1>Precision in Every Drop.</h1>
 
         <p>
@@ -395,42 +448,57 @@ footer {
             Explore our flow measurement products and engineering solutions.
         </p>
 
-        <a href="#products" class="btn">Explore Products</a>
+        <a href="#products" class="btn">
+            Explore Products
+        </a>
+
     </div>
 
     <div class="hero-image">
-        [ INSERT COMPANY / FLOWMETER IMAGE HERE ]
+        [ INSERT COMPANY IMAGE HERE ]
     </div>
 
 </section>
 
-<!-- ROTATING FLOWMETER -->
-<section class="rotating-showcase">
 
-    <h2>Precision Engineering in Motion</h2>
+<!-- SCROLL FOLDING FLOWMETER -->
 
-    <p>
-        Explore our flowmeter technology.
-    </p>
+<section class="flowmeter-scroll" id="flowmeter-showcase">
 
-    <div class="meter-stage">
+    <div class="flowmeter-content">
 
-        <div class="meter-object">
+        <h2>Engineering Excellence</h2>
 
-            <div class="meter-placeholder">
-                [ INSERT FLOWMETER IMAGE HERE ]
-            </div>
+        <p>
+            Discover precision in every measurement.
+        </p>
+
+        <div class="flowmeter-frame">
+
+            <img
+                src="flowmeter.webp"
+                alt="Prayag Flowmeter"
+                class="flowmeter-image"
+            >
 
         </div>
 
+        <h3>
+            Precision. Performance. Reliability.
+        </h3>
+
     </div>
 
 </section>
 
+
 <!-- PRODUCTS -->
+
 <section class="products" id="products">
 
-    <h2 class="section-title">Our Products</h2>
+    <h2 class="section-title">
+        Our Products
+    </h2>
 
     <p class="section-subtitle">
         Explore our range of flow measurement products.
@@ -454,6 +522,7 @@ footer {
 
         </div>
 
+
         <div class="product-card">
 
             <div class="product-image">
@@ -469,6 +538,7 @@ footer {
             </p>
 
         </div>
+
 
         <div class="product-card">
 
@@ -490,10 +560,14 @@ footer {
 
 </section>
 
+
 <!-- ABOUT -->
+
 <section class="about" id="about">
 
-    <h2 class="section-title">About Our Company</h2>
+    <h2 class="section-title">
+        About Our Company
+    </h2>
 
     <p>
         Prayag Flowmeter Solution Private Limited is a company
@@ -504,10 +578,14 @@ footer {
 
 </section>
 
+
 <!-- MANUFACTURING -->
+
 <section class="manufacturing" id="manufacturing">
 
-    <h2 class="section-title">Our Manufacturing</h2>
+    <h2 class="section-title">
+        Our Manufacturing
+    </h2>
 
     <p class="section-subtitle">
         Add information about your manufacturing capabilities.
@@ -516,31 +594,44 @@ footer {
     <div class="manufacturing-container">
 
         <div class="manufacturing-card">
+
             <h3>Quality Control</h3>
+
             <p>
                 Describe your actual quality checking processes here.
             </p>
+
         </div>
 
+
         <div class="manufacturing-card">
+
             <h3>Modern Equipment</h3>
+
             <p>
                 Describe the machinery and equipment used by your company.
             </p>
+
         </div>
 
+
         <div class="manufacturing-card">
+
             <h3>Customer Support</h3>
+
             <p>
                 Explain how customers can contact your team for assistance.
             </p>
+
         </div>
 
     </div>
 
 </section>
 
+
 <!-- CONTACT -->
+
 <section class="contact" id="contact">
 
     <h2>Get In Touch</h2>
@@ -555,24 +646,101 @@ footer {
     </p>
 
     <p>
-        <strong>Location:</strong> Agra, Uttar Pradesh, India
+        <strong>Location:</strong>
+        Agra, Uttar Pradesh, India
     </p>
 
     <p>
-        <strong>Email:</strong> YOUR-EMAIL-HERE
+        <strong>Email:</strong>
+        YOUR-EMAIL-HERE
     </p>
 
     <p>
-        <strong>Phone:</strong> YOUR-PHONE-NUMBER-HERE
+        <strong>Phone:</strong>
+        YOUR-PHONE-NUMBER-HERE
     </p>
 
 </section>
 
+
 <!-- FOOTER -->
+
 <footer>
+
     © 2027 Prayag Flowmeter Solution Private Limited.
     All Rights Reserved.
+
 </footer>
+
+
+<!-- SCROLL ANIMATION SCRIPT -->
+
+<script>
+
+const showcase = document.querySelector(
+    ".flowmeter-scroll"
+);
+
+const frame = document.querySelector(
+    ".flowmeter-frame"
+);
+
+function animateFlowmeter() {
+
+    const rect = showcase.getBoundingClientRect();
+
+    const screenHeight = window.innerHeight;
+
+    // Animation begins as the section enters the screen
+    let progress = (screenHeight - rect.top) / screenHeight;
+
+    progress = Math.max(0, Math.min(1, progress));
+
+    // Smooth animation curve
+    const smooth = progress * progress * (3 - 2 * progress);
+
+    // Fold opening movement
+    const rotation = -65 + (65 * smooth);
+
+    const tilt = 12 - (12 * smooth);
+
+    const scale = 0.72 + (0.28 * smooth);
+
+    // Blur gradually disappears
+    const blur = 20 - (20 * smooth);
+
+    const opacity = 0.35 + (0.65 * smooth);
+
+    frame.style.transform =
+        `perspective(1400px)
+         rotateY(${rotation}deg)
+         rotateX(${tilt}deg)
+         scale(${scale})`;
+
+    frame.style.filter = `blur(${blur}px)`;
+
+    frame.style.opacity = opacity;
+
+}
+
+// Update animation while scrolling
+window.addEventListener(
+    "scroll",
+    animateFlowmeter,
+    { passive: true }
+);
+
+// Update on resizing
+window.addEventListener(
+    "resize",
+    animateFlowmeter
+);
+
+// Initial animation state
+animateFlowmeter();
+
+</script>
 
 </body>
 </html>
+
