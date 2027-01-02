@@ -11,9 +11,9 @@
 
 <style>
 
-/* =========================
-   GENERAL SETTINGS
-========================= */
+/* =================================
+   GENERAL
+================================= */
 
 * {
     margin: 0;
@@ -34,9 +34,9 @@ body {
     color: #173653;
 }
 
-/* =========================
+/* =================================
    HEADER
-========================= */
+================================= */
 
 header {
     display: flex;
@@ -45,7 +45,7 @@ header {
 
     padding: 20px 7%;
 
-    background: rgba(255,255,255,0.93);
+    background: rgba(255,255,255,0.96);
 
     position: sticky;
     top: 0;
@@ -76,9 +76,9 @@ nav a:hover {
     color: #087bd0;
 }
 
-/* =========================
+/* =================================
    HERO SECTION
-========================= */
+================================= */
 
 .hero {
     min-height: 520px;
@@ -107,7 +107,9 @@ nav a:hover {
 
 .hero p {
     color: #526d86;
+
     font-size: 17px;
+
     line-height: 1.7;
 }
 
@@ -116,6 +118,7 @@ nav a:hover {
     height: 300px;
 
     border: 2px dashed #438ac4;
+
     border-radius: 18px;
 
     background: rgba(255,255,255,0.6);
@@ -125,7 +128,9 @@ nav a:hover {
     justify-content: center;
 
     text-align: center;
+
     color: #3876a8;
+
     font-weight: bold;
 
     padding: 20px;
@@ -135,15 +140,19 @@ nav a:hover {
     display: inline-block;
 
     margin-top: 25px;
+
     padding: 14px 27px;
 
     background: #0868ae;
+
     color: white;
 
     text-decoration: none;
+
     border-radius: 8px;
 
     font-weight: bold;
+
     transition: 0.3s;
 }
 
@@ -151,13 +160,13 @@ nav a:hover {
     background: #064d82;
 }
 
-/* ==================================
-   FLOWMETER SCROLL ANIMATION
-================================== */
+/* ==========================================
+   FULL SCREEN FLOWMETER SCROLL ANIMATION
+========================================== */
 
 .flowmeter-scroll {
 
-    height: 190vh;
+    height: 200vh;
 
     position: relative;
 
@@ -170,140 +179,110 @@ nav a:hover {
 
 }
 
-/* The animation stays in the viewport
-   while the visitor scrolls through it. */
+/* STICKY FULL SCREEN AREA */
 
 .flowmeter-sticky {
 
-    --sticky-top: 78px;
-
     position: sticky;
-    top: var(--sticky-top);
 
-    height: calc(100vh - var(--sticky-top));
+    top: 62px;
 
-    display: flex;
-    flex-direction: column;
-
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-
-    padding: 18px 20px;
-
-    overflow: hidden;
-
-}
-
-/* HEADING */
-
-.flowmeter-heading {
-    margin-bottom: 25px;
-    flex-shrink: 0;
-}
-
-.flowmeter-heading h2 {
-    font-size: 35px;
-    color: #123e68;
-    margin-bottom: 10px;
-}
-
-.flowmeter-heading p {
-    font-size: 16px;
-    color: #526b86;
-}
-
-/* IMAGE STAGE */
-
-.flowmeter-stage {
+    height: calc(100vh - 62px);
 
     width: 100%;
 
+    overflow: hidden;
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
 
-    perspective: 1400px;
-
-    overflow: hidden;
-
 }
 
-/* RECTANGULAR IMAGE FRAME */
+/* FULL SCREEN IMAGE AREA */
 
-.flowmeter-frame {
-
-    position: relative;
-
-    width: min(92vw, 1100px);
-
-    height: clamp(270px, 56vh, 530px);
-
-    background: #ffffff;
-
-    border-radius: 20px;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(40,95,145,0.18);
-
-    box-shadow:
-        0 25px 70px rgba(12,54,91,0.20);
-
-    transform-style: preserve-3d;
-
-    /*
-       Starting perspective:
-       Top edge towards viewer.
-       Bottom edge further away.
-    */
-
-    transform:
-        rotateX(-32deg)
-        rotateY(-4deg)
-        scale(0.80)
-        translateZ(-100px);
-
-    will-change: transform;
-
-}
-
-/* ALL THREE IMAGE LAYERS */
-
-.flowmeter-frame img {
+.flowmeter-stage {
 
     position: absolute;
 
     inset: 0;
 
     width: 100%;
+
     height: 100%;
 
-    object-fit: contain;
+    perspective: 1600px;
+
+    overflow: hidden;
+
+}
+
+/* MAIN IMAGE PANEL */
+
+.flowmeter-frame {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #c8e1f7;
+
+    border-radius: 0;
+
+    border: none;
+
+    box-shadow:
+        0 25px 70px rgba(12,54,91,0.20);
+
+    transform:
+        rotateX(-30deg)
+        rotateY(-3deg)
+        scale(1.25)
+        translateZ(-130px);
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+
+}
+
+/* IMAGE LAYERS */
+
+.flowmeter-frame svg {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
 
     display: block;
-
-    background: #ffffff;
 
     pointer-events: none;
 
 }
 
-/* First layer: heavily blurred */
+/* HEAVILY BLURRED IMAGE */
 
 .flowmeter-blurred {
 
     filter: blur(18px);
 
-    transform: scale(1.06);
-
     z-index: 1;
 
 }
 
-/* Second layer: slightly less blurred
-   The lower portion appears first. */
+/* SLIGHTLY BLURRED IMAGE */
 
 .flowmeter-soft {
 
@@ -315,8 +294,7 @@ nav a:hover {
 
 }
 
-/* Third layer: completely sharp image.
-   It is gradually revealed from bottom to top. */
+/* COMPLETELY CLEAR IMAGE */
 
 .flowmeter-clear {
 
@@ -328,27 +306,77 @@ nav a:hover {
 
 }
 
-/* CAPTION */
+/* HEADING OVER IMAGE */
+
+.flowmeter-heading {
+
+    position: absolute;
+
+    top: 30px;
+
+    left: 15px;
+
+    right: 15px;
+
+    z-index: 10;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    text-shadow: 0 1px 8px white;
+
+}
+
+.flowmeter-heading h2 {
+
+    font-size: 35px;
+
+    color: #123e68;
+
+    margin-bottom: 10px;
+
+}
+
+.flowmeter-heading p {
+
+    color: #526b86;
+
+    font-size: 16px;
+
+}
+
+/* BOTTOM CAPTION */
 
 .flowmeter-caption {
 
-    margin-top: 22px;
+    position: absolute;
+
+    z-index: 10;
+
+    bottom: 25px;
+
+    left: 10px;
+
+    right: 10px;
+
+    text-align: center;
 
     color: #174b78;
 
-    font-size: 18px;
+    font-size: 17px;
 
     font-weight: bold;
 
     letter-spacing: 1px;
 
-    flex-shrink: 0;
+    pointer-events: none;
 
 }
 
-/* =========================
+/* =================================
    PRODUCTS
-========================= */
+================================= */
 
 .products {
 
@@ -420,7 +448,9 @@ nav a:hover {
     background: #edf6ff;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     text-align: center;
@@ -471,9 +501,9 @@ nav a:hover {
 
 }
 
-/* =========================
-   ABOUT SECTION
-========================= */
+/* =================================
+   ABOUT
+================================= */
 
 .about {
 
@@ -497,9 +527,9 @@ nav a:hover {
 
 }
 
-/* =========================
+/* =================================
    MANUFACTURING
-========================= */
+================================= */
 
 .manufacturing {
 
@@ -552,9 +582,9 @@ nav a:hover {
 
 }
 
-/* =========================
+/* =================================
    CONTACT
-========================= */
+================================= */
 
 .contact {
 
@@ -588,9 +618,9 @@ nav a:hover {
 
 }
 
-/* =========================
+/* =================================
    FOOTER
-========================= */
+================================= */
 
 footer {
 
@@ -606,9 +636,9 @@ footer {
 
 }
 
-/* =========================
+/* =================================
    MOBILE RESPONSIVE
-========================= */
+================================= */
 
 @media (max-width: 850px) {
 
@@ -659,33 +689,33 @@ footer {
 
     .flowmeter-sticky {
 
-        --sticky-top: 105px;
+        top: 105px;
+
+        height: calc(100vh - 105px);
 
     }
 
     .flowmeter-heading h2 {
 
-        font-size: 28px;
+        font-size: 27px;
 
     }
 
-    .flowmeter-frame {
+    .flowmeter-heading p {
 
-        width: 94vw;
-
-        height: 45vh;
+        font-size: 13px;
 
     }
 
     .flowmeter-caption {
 
-        font-size: 14px;
+        font-size: 12px;
 
     }
 
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -695,14 +725,20 @@ footer {
 
     }
 
-    .flowmeter-blurred,
-    .flowmeter-soft {
+    .flowmeter-blurred {
 
         filter: none !important;
 
     }
 
-    .flowmeter-soft,
+    .flowmeter-soft {
+
+        filter: none !important;
+
+        clip-path: none !important;
+
+    }
+
     .flowmeter-clear {
 
         clip-path: none !important;
@@ -718,9 +754,9 @@ footer {
 <body>
 
 
-<!-- =========================
+<!-- =================================
      HEADER
-========================= -->
+================================= -->
 
 <header>
 
@@ -745,15 +781,17 @@ footer {
 </header>
 
 
-<!-- =========================
+<!-- =================================
      HERO
-========================= -->
+================================= -->
 
 <section class="hero" id="home">
 
     <div class="hero-text">
 
-        <h1>Precision in Every Drop.</h1>
+        <h1>
+            Precision in Every Drop.
+        </h1>
 
         <p>
 
@@ -780,9 +818,9 @@ footer {
 </section>
 
 
-<!-- =====================================
-     MAIN FLOWMETER SCROLL ANIMATION
-===================================== -->
+<!-- =================================
+     FULL SCREEN FLOWMETER ANIMATION
+================================= -->
 
 <section
     class="flowmeter-scroll"
@@ -790,6 +828,9 @@ footer {
 >
 
     <div class="flowmeter-sticky">
+
+
+        <!-- HEADING -->
 
         <div class="flowmeter-heading">
 
@@ -804,42 +845,259 @@ footer {
         </div>
 
 
+        <!-- FULL SCREEN IMAGE -->
+
         <div class="flowmeter-stage">
 
             <div class="flowmeter-frame">
 
-                <!-- Heavily blurred image -->
 
-                <img
-                    src="flowmeter.webp"
+                <!-- BLURRED DEMO IMAGE -->
+
+                <svg
                     class="flowmeter-blurred"
-                    alt=""
+                    viewBox="0 0 1440 900"
+                    preserveAspectRatio="xMidYMid slice"
+                    xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true"
                 >
 
+                    <defs>
 
-                <!-- Slightly blurred image -->
+                        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
 
-                <img
-                    src="flowmeter.webp"
+                            <stop offset="0%" stop-color="#b7d8f5"/>
+
+                            <stop offset="100%" stop-color="#eaf5ff"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="metal1" x1="0" y1="0" x2="1" y2="1">
+
+                            <stop offset="0%" stop-color="#f9fcff"/>
+
+                            <stop offset="50%" stop-color="#a8c4d8"/>
+
+                            <stop offset="100%" stop-color="#e8f3fc"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <rect width="1440" height="900" fill="url(#bg1)"/>
+
+                    <ellipse cx="720" cy="770" rx="340" ry="48" fill="#648bad" opacity=".25"/>
+
+                    <!-- PIPE FLANGES -->
+
+                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
+
+                    <rect x="215" y="345" width="75" height="230" rx="12" fill="#07518d"/>
+
+                    <rect x="1150" y="345" width="75" height="230" rx="12" fill="#07518d"/>
+
+                    <rect x="225" y="360" width="50" height="200" rx="8" fill="url(#metal1)"/>
+
+                    <rect x="1165" y="360" width="50" height="200" rx="8" fill="url(#metal1)"/>
+
+                    <!-- MAIN METER BODY -->
+
+                    <rect x="330" y="330" width="780" height="260" rx="45" fill="#0879bd"/>
+
+                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
+
+                    <path d="M380 375 H1060 V420 H380Z" fill="#6cc4ed" opacity=".5"/>
+
+                    <!-- NECK -->
+
+                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
+
+                    <rect x="650" y="270" width="140" height="90" rx="10" fill="#1689c6"/>
+
+                    <!-- DISPLAY HOUSING -->
+
+                    <path d="M600 250 V190 Q600 115 720 115 Q840 115 840 190 V255Z" fill="#0872b2"/>
+
+                    <circle cx="720" cy="185" r="120" fill="#e9f2f8" stroke="#9db7ca" stroke-width="14"/>
+
+                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
+
+                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
+
+                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
+
+                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
+
+                    <circle cx="685" cy="232" r="8" fill="#273b4a"/>
+
+                    <circle cx="720" cy="232" r="8" fill="#273b4a"/>
+
+                    <circle cx="755" cy="232" r="8" fill="#273b4a"/>
+
+                    <!-- LABEL -->
+
+                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
+
+                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
+
+                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
+
+                    <!-- DETAILS -->
+
+                    <path d="M380 600 L380 650 L1060 650 L1060 600" fill="none" stroke="#07518d" stroke-width="12"/>
+
+                    <circle cx="420" cy="475" r="12" fill="#d8f1ff"/>
+
+                    <circle cx="1020" cy="475" r="12" fill="#d8f1ff"/>
+
+                </svg>
+
+
+                <!-- SLIGHTLY BLURRED DEMO IMAGE -->
+
+                <svg
                     class="flowmeter-soft"
-                    alt=""
+                    viewBox="0 0 1440 900"
+                    preserveAspectRatio="xMidYMid slice"
+                    xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true"
                 >
 
+                    <use href="#unused-demo"/>
 
-                <!-- Fully clear image -->
+                    <rect width="1440" height="900" fill="#c9e2f7"/>
 
-                <img
-                    src="flowmeter.webp"
+                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
+
+                    <rect x="330" y="330" width="780" height="260" rx="45" fill="#0879bd"/>
+
+                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
+
+                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
+
+                    <circle cx="720" cy="185" r="120" fill="#e9f2f8" stroke="#9db7ca" stroke-width="14"/>
+
+                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
+
+                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
+
+                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
+
+                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
+
+                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
+
+                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
+
+                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
+
+                </svg>
+
+
+                <!-- CLEAR DEMO IMAGE -->
+
+                <svg
                     class="flowmeter-clear"
-                    alt="Prayag Flowmeter"
+                    viewBox="0 0 1440 900"
+                    preserveAspectRatio="xMidYMid slice"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-label="Demo blue electromagnetic flowmeter"
                 >
+
+                    <defs>
+
+                        <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+
+                            <stop offset="0%" stop-color="#b7d8f5"/>
+
+                            <stop offset="100%" stop-color="#eaf5ff"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="body3" x1="0" y1="0" x2="0" y2="1">
+
+                            <stop offset="0%" stop-color="#39a8df"/>
+
+                            <stop offset="100%" stop-color="#075b9b"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <rect width="1440" height="900" fill="url(#bg3)"/>
+
+                    <ellipse cx="720" cy="770" rx="340" ry="48" fill="#648bad" opacity=".25"/>
+
+                    <!-- FLANGES -->
+
+                    <rect x="260" y="365" width="920" height="190" rx="35" fill="#1264a0"/>
+
+                    <rect x="215" y="345" width="75" height="230" rx="12" fill="#07518d"/>
+
+                    <rect x="1150" y="345" width="75" height="230" rx="12" fill="#07518d"/>
+
+                    <rect x="225" y="360" width="50" height="200" rx="8" fill="#dcebf6"/>
+
+                    <rect x="1165" y="360" width="50" height="200" rx="8" fill="#dcebf6"/>
+
+                    <!-- FLOWMETER BODY -->
+
+                    <rect x="330" y="330" width="780" height="260" rx="45" fill="url(#body3)"/>
+
+                    <rect x="355" y="355" width="730" height="210" rx="28" fill="#1594d2"/>
+
+                    <path d="M380 375 H1060 V420 H380Z" fill="#6cc4ed" opacity=".5"/>
+
+                    <!-- TOP CONNECTOR -->
+
+                    <rect x="635" y="265" width="170" height="100" rx="12" fill="#075b9b"/>
+
+                    <rect x="650" y="270" width="140" height="90" rx="10" fill="#1689c6"/>
+
+                    <!-- DISPLAY -->
+
+                    <path d="M600 250 V190 Q600 115 720 115 Q840 115 840 190 V255Z" fill="#0872b2"/>
+
+                    <circle cx="720" cy="185" r="120" fill="#f4f8fc" stroke="#9db7ca" stroke-width="14"/>
+
+                    <circle cx="720" cy="185" r="91" fill="#d4e0e8"/>
+
+                    <circle cx="720" cy="185" r="76" fill="#273b4a"/>
+
+                    <rect x="668" y="153" width="104" height="52" rx="8" fill="#92c7d7"/>
+
+                    <text x="720" y="187" font-size="23" text-anchor="middle" fill="#123e55" font-weight="bold">FLOW</text>
+
+                    <circle cx="685" cy="232" r="8" fill="#273b4a"/>
+
+                    <circle cx="720" cy="232" r="8" fill="#273b4a"/>
+
+                    <circle cx="755" cy="232" r="8" fill="#273b4a"/>
+
+                    <!-- LABEL -->
+
+                    <rect x="470" y="430" width="500" height="110" rx="8" fill="#edf7fc"/>
+
+                    <text x="720" y="475" text-anchor="middle" font-size="28" font-weight="bold" fill="#07518d">PRAYAG FLOWMETER</text>
+
+                    <text x="720" y="510" text-anchor="middle" font-size="19" fill="#315b79">ELECTROMAGNETIC FLOW METER</text>
+
+                    <!-- LOWER DETAILS -->
+
+                    <path d="M380 600 L380 650 L1060 650 L1060 600" fill="none" stroke="#07518d" stroke-width="12"/>
+
+                    <circle cx="420" cy="475" r="12" fill="#d8f1ff"/>
+
+                    <circle cx="1020" cy="475" r="12" fill="#d8f1ff"/>
+
+                </svg>
 
             </div>
 
         </div>
 
+
+        <!-- CAPTION -->
 
         <div class="flowmeter-caption">
 
@@ -852,9 +1110,9 @@ footer {
 </section>
 
 
-<!-- =========================
+<!-- =================================
      PRODUCTS
-========================= -->
+================================= -->
 
 <section class="products" id="products">
 
@@ -863,30 +1121,20 @@ footer {
     </h2>
 
     <p class="section-subtitle">
-
         Explore our range of flow measurement products.
-
     </p>
-
 
     <div class="product-container">
 
-
         <div class="product-card">
 
             <div class="product-image">
-
                 [ INSERT PRODUCT IMAGE HERE ]
-
             </div>
 
-            <span class="tag">
-                BEST SELLER
-            </span>
+            <span class="tag">BEST SELLER</span>
 
-            <h3>
-                Flowmeter Model 01
-            </h3>
+            <h3>Flowmeter Model 01</h3>
 
             <p>
                 Add your actual product description here.
@@ -894,22 +1142,15 @@ footer {
 
         </div>
 
-
         <div class="product-card">
 
             <div class="product-image">
-
                 [ INSERT PRODUCT IMAGE HERE ]
-
             </div>
 
-            <span class="tag">
-                FEATURED PRODUCT
-            </span>
+            <span class="tag">FEATURED PRODUCT</span>
 
-            <h3>
-                Flowmeter Model 02
-            </h3>
+            <h3>Flowmeter Model 02</h3>
 
             <p>
                 Add your actual product description here.
@@ -917,38 +1158,30 @@ footer {
 
         </div>
 
-
         <div class="product-card">
 
             <div class="product-image">
-
                 [ INSERT PRODUCT IMAGE HERE ]
-
             </div>
 
-            <span class="tag">
-                POPULAR
-            </span>
+            <span class="tag">POPULAR</span>
 
-            <h3>
-                Flowmeter Model 03
-            </h3>
+            <h3>Flowmeter Model 03</h3>
 
             <p>
                 Add your actual product description here.
             </p>
 
         </div>
-
 
     </div>
 
 </section>
 
 
-<!-- =========================
+<!-- =================================
      ABOUT
-========================= -->
+================================= -->
 
 <section class="about" id="about">
 
@@ -970,14 +1203,11 @@ footer {
 </section>
 
 
-<!-- =========================
+<!-- =================================
      MANUFACTURING
-========================= -->
+================================= -->
 
-<section
-    class="manufacturing"
-    id="manufacturing"
->
+<section class="manufacturing" id="manufacturing">
 
     <h2 class="section-title">
         Our Manufacturing
@@ -989,115 +1219,81 @@ footer {
 
     </p>
 
-
     <div class="manufacturing-container">
 
-
         <div class="manufacturing-card">
 
-            <h3>
-                Quality Control
-            </h3>
+            <h3>Quality Control</h3>
 
             <p>
-
-                Describe your actual quality
-                checking processes here.
-
+                Describe your actual quality checking processes here.
             </p>
 
         </div>
 
-
         <div class="manufacturing-card">
 
-            <h3>
-                Modern Equipment
-            </h3>
+            <h3>Modern Equipment</h3>
 
             <p>
-
-                Describe the machinery and
-                equipment used by your company.
-
+                Describe the machinery and equipment used by your company.
             </p>
 
         </div>
 
-
         <div class="manufacturing-card">
 
-            <h3>
-                Customer Support
-            </h3>
+            <h3>Customer Support</h3>
 
             <p>
-
-                Explain how customers can
-                contact your team for assistance.
-
+                Explain how customers can contact your team for assistance.
             </p>
 
         </div>
-
 
     </div>
 
 </section>
 
 
-<!-- =========================
+<!-- =================================
      CONTACT
-========================= -->
+================================= -->
 
 <section class="contact" id="contact">
 
-    <h2>
-        Get In Touch
-    </h2>
+    <h2>Get In Touch</h2>
 
     <p>
         Interested in our products or have an enquiry?
     </p>
 
     <p>
-
         <strong>Company:</strong>
-
         Prayag Flowmeter Solution Private Limited
-
     </p>
 
     <p>
-
         <strong>Location:</strong>
-
         Agra, Uttar Pradesh, India
-
     </p>
 
     <p>
-
         <strong>Email:</strong>
-
         YOUR-EMAIL-HERE
-
     </p>
 
     <p>
-
         <strong>Phone:</strong>
-
         YOUR-PHONE-NUMBER-HERE
-
     </p>
 
 </section>
 
 
-<!-- =========================
+<!-- =================================
      FOOTER
-========================= -->
+================================= -->
 
 <footer>
 
@@ -1108,12 +1304,12 @@ footer {
 
 
 <!-- =================================
-     SCROLL CONTROLLED ANIMATION
+     SCROLL ANIMATION JAVASCRIPT
 ================================= -->
 
 <script>
 
-/* Find the main animation elements */
+/* GET ELEMENTS */
 
 const showcase = document.querySelector(
     ".flowmeter-scroll"
@@ -1140,17 +1336,7 @@ const clearImage = document.querySelector(
 );
 
 
-/* Check reduced-motion preference */
-
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-
-/* Keep animation smooth during scrolling */
-
-let animationFrameRequested = false;
-
+/* LIMIT VALUES */
 
 function clamp(value, min, max) {
 
@@ -1162,63 +1348,49 @@ function clamp(value, min, max) {
 }
 
 
+/* ANIMATION FUNCTION */
+
 function animateFlowmeter() {
 
-    if (reducedMotion) {
-        return;
-    }
-
-
-    /* Position of the animation section */
-
     const rect = showcase.getBoundingClientRect();
-
-
-    /* Sticky section measurements */
 
     const stickyTop = parseFloat(
         getComputedStyle(sticky).top
     ) || 0;
 
-
-    const totalScrollDistance =
+    const distance =
         showcase.offsetHeight - sticky.offsetHeight;
 
-
-    /* Calculate how far the visitor has scrolled */
-
     let progress =
-        (stickyTop - rect.top) / totalScrollDistance;
-
+        (stickyTop - rect.top) / distance;
 
     progress = clamp(progress, 0, 1);
 
 
-    /* Smooth easing */
+    /* SMOOTH MOVEMENT */
 
     const smooth =
         progress * progress * (3 - 2 * progress);
 
 
-    /* ==================================
-       1. PERSPECTIVE MOVEMENT
-    ================================== */
+    /* =================================
+       3D MOVEMENT
+    ================================= */
 
     const rotateX =
-        -32 + (32 * smooth);
+        -30 + (30 * smooth);
 
     const rotateY =
-        -4 + (4 * smooth);
+        -3 + (3 * smooth);
 
     const scale =
-        0.80 + (0.20 * smooth);
+        1.25 - (0.25 * smooth);
 
     const translateZ =
-        -100 + (100 * smooth);
+        -130 + (130 * smooth);
 
 
     frame.style.transform = `
-        perspective(1400px)
         rotateX(${rotateX}deg)
         rotateY(${rotateY}deg)
         scale(${scale})
@@ -1226,9 +1398,9 @@ function animateFlowmeter() {
     `;
 
 
-    /* ==================================
-       2. HEAVY BLUR DISAPPEARS
-    ================================== */
+    /* =================================
+       BLUR EFFECT
+    ================================= */
 
     const mainBlur =
         18 * (1 - smooth);
@@ -1237,9 +1409,9 @@ function animateFlowmeter() {
         `blur(${mainBlur}px)`;
 
 
-    /* ==================================
-       3. SOFTER LOWER PORTION
-    ================================== */
+    /* =================================
+       SOFT IMAGE
+    ================================= */
 
     const softBlur =
         8 * (1 - smooth);
@@ -1248,8 +1420,6 @@ function animateFlowmeter() {
         `blur(${softBlur}px)`;
 
 
-    /* Gradually extend softer image upwards */
-
     const softReveal =
         38 * (1 - smooth);
 
@@ -1257,9 +1427,9 @@ function animateFlowmeter() {
         `inset(${softReveal}% 0 0 0)`;
 
 
-    /* ==================================
-       4. SHARP IMAGE REVEAL
-    ================================== */
+    /* =================================
+       CLEAR IMAGE
+    ================================= */
 
     const clearReveal =
         100 * (1 - smooth);
@@ -1267,61 +1437,52 @@ function animateFlowmeter() {
     clearImage.style.clipPath =
         `inset(${clearReveal}% 0 0 0)`;
 
-
-    /* All images become fully clear at the end */
-
 }
 
 
-/* Request one animation update per browser frame */
+/* =================================
+   SMOOTH SCROLL UPDATES
+================================= */
 
-function requestAnimationUpdate() {
-
-    if (!animationFrameRequested) {
-
-        animationFrameRequested = true;
-
-        requestAnimationFrame(() => {
-
-            animateFlowmeter();
-
-            animationFrameRequested = false;
-
-        });
-
-    }
-
-}
-
-
-/* Scroll event */
+let ticking = false;
 
 window.addEventListener(
     "scroll",
-    requestAnimationUpdate,
+
+    function() {
+
+        if (!ticking) {
+
+            requestAnimationFrame(function() {
+
+                animateFlowmeter();
+
+                ticking = false;
+
+            });
+
+            ticking = true;
+
+        }
+
+    },
+
     { passive: true }
+
 );
 
 
-/* Resize event */
+/* UPDATE ON RESIZE */
 
 window.addEventListener(
     "resize",
-    requestAnimationUpdate
-);
-
-
-/* Initial state */
-
-animateFlowmeter();
-
-
-/* Make sure images have loaded */
-
-window.addEventListener(
-    "load",
     animateFlowmeter
 );
+
+
+/* INITIAL STATE */
+
+animateFlowmeter();
 
 </script>
 
